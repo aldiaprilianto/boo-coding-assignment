@@ -1,0 +1,253 @@
+{
+    "info": {
+        "_postman_id": "8d3e6022-4411-4b13-9f5a-c6328737d9fa",
+        "name": "Boo Personality Database API",
+        "description": "API Collection for Profiles, Users, and Comments (MBTI Voting System)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Profiles",
+            "item": [
+                {
+                    "name": "Create Profile",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Naruto Uzumaki\",\n    \"description\": \"The Seventh Hokage of Konoha.\",\n    \"mbti\": \"ENFP\",\n    \"enneagram\": \"7w8\",\n    \"variant\": \"so/sx\",\n    \"tritype\": \"782\",\n    \"socionics\": \"IEE\",\n    \"sloan\": \"SLUAI\",\n    \"psyche\": \"EVFL\",\n    \"temperaments\": \"Sanguine\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/profile",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "profile"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Default Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/profile/default",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "profile",
+                                "default"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Profile by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/profile/:id",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "profile",
+                                ":id"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "id",
+                                    "value": "ENTER_PROFILE_ID_HERE"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Create/Find User",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "users"
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Comments & Voting",
+            "item": [
+                {
+                    "name": "Post Comment",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"profileId\": \"PASTE_PROFILE_ID_HERE\",\n    \"userId\": \"PASTE_USER_ID_HERE\",\n    \"title\": \"Insightful observation\",\n    \"text\": \"I really think this person fits the ENFP type perfectly because of their boundless energy!\",\n    \"mbti\": \"ENFP\",\n    \"enneagram\": \"7w8\",\n    \"zodiac\": \"Aries\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/comments",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "comments"
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Comments (with Filters & Sort)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/comments?profileId=PASTE_PROFILE_ID_HERE&sort=best&mbti=ENFP",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "comments"
+                            ],
+                            "query": [
+                                {
+                                    "key": "profileId",
+                                    "value": "PASTE_PROFILE_ID_HERE"
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "best",
+                                    "description": "options: 'recent' or 'best'"
+                                },
+                                {
+                                    "key": "mbti",
+                                    "value": "ENFP",
+                                    "description": "Filter by MBTI type"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20",
+                                    "disabled": true
+                                },
+                                {
+                                    "key": "skip",
+                                    "value": "0",
+                                    "disabled": true
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Vote/Like Comment",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": \"PASTE_USER_ID_HERE\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{baseUrl}}/api/comments/:commentId/vote",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "comments",
+                                ":commentId",
+                                "vote"
+                            ],
+                            "variable": [
+                                {
+                                    "key": "commentId",
+                                    "value": "PAST_COMMENT_ID_HERE"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ]
+}
