@@ -1,0 +1,96 @@
+  console.log
+    MongoDB Connected: mongodb://127.0.0.1:61142/
+
+      at log (config/db.js:14:13)
+
+  console.log
+    RECV COMMENT: {
+      profileId: '697a9beae54fe1c624ad6ac9',
+      userId: '697a9beae54fe1c624ad6ad7',
+      text: 'Excellent analysis of INTJ traits.'
+    }
+
+      at log (routes/comments.js:13:21)
+
+  console.error
+    COMMENT CREATE ERROR: next is not a function
+
+    [0m [90m 29 |[39m             res[33m.[39mstatus([35m201[39m)[33m.[39mjson(comment)[33m;[39m
+     [90m 30 |[39m         } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 31 |[39m             console[33m.[39merror([32m'COMMENT CREATE ERROR:'[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                     [31m[1m^[22m[39m
+     [90m 32 |[39m             res[33m.[39mstatus([35m400[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 33 |[39m         }
+     [90m 34 |[39m     })[33m;[39m[0m
+
+      at error (routes/comments.js:31:21)
+
+FAIL tests/app.test.js
+  Boo Personality Database API
+    Part 1: Profile Management
+      √ should create a new profile (533 ms)
+      √ should retrieve the created profile by ID (30 ms)
+      √ should retrieve the default profile (14 ms)
+    Part 2: Comments & Voting (Scaling Optimized)
+      √ should create or find a user account (9 ms)
+      × should post a comment to a profile (20 ms)
+      × should get comments for a profile with sorting (10 ms)
+      × should allow liking/unliking a comment (Atomic operation) (6 ms)
+
+  ● Boo Personality Database API › Part 2: Comments & Voting (Scaling Optimized) › should post a comment to a profile
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 400
+
+    [0m [90m 63 |[39m                     zodiac[33m:[39m [32m"Capricorn"[39m
+     [90m 64 |[39m                 })[33m;[39m
+    [31m[1m>[22m[39m[90m 65 |[39m             expect(res[33m.[39mstatusCode)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m    |[39m                                    [31m[1m^[22m[39m
+     [90m 66 |[39m             expect(res[33m.[39mbody)[33m.[39mtoHaveProperty([32m'_id'[39m)[33m;[39m
+     [90m 67 |[39m             testCommentId [33m=[39m res[33m.[39mbody[33m.[39m_id[33m;[39m
+     [90m 68 |[39m         })[33m;[39m[0m
+
+      at Object.toBe (tests/app.test.js:65:36)
+
+  ● Boo Personality Database API › Part 2: Comments & Voting (Scaling Optimized) › should get comments for a profile with sorting
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+    [0m [90m 73 |[39m             expect(res[33m.[39mstatusCode)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m 74 |[39m             expect([33mArray[39m[33m.[39misArray(res[33m.[39mbody))[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 75 |[39m             expect(res[33m.[39mbody[33m.[39mlength)[33m.[39mtoBeGreaterThan([35m0[39m)[33m;[39m
+     [90m    |[39m                                     [31m[1m^[22m[39m
+     [90m 76 |[39m         })[33m;[39m
+     [90m 77 |[39m
+     [90m 78 |[39m         it([32m'should allow liking/unliking a comment (Atomic operation)'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBeGreaterThan (tests/app.test.js:75:37)
+
+  ● Boo Personality Database API › Part 2: Comments & Voting (Scaling Optimized) › should allow liking/unliking a comment (Atomic operation)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 81 |[39m                 [33m.[39mpost([32m`/api/comments/${testCommentId}/vote`[39m)
+     [90m 82 |[39m                 [33m.[39msend({ userId[33m:[39m testUserId })[33m;[39m
+    [31m[1m>[22m[39m[90m 83 |[39m             expect(likeRes[33m.[39mstatusCode)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                                        [31m[1m^[22m[39m
+     [90m 84 |[39m             expect(likeRes[33m.[39mbody[33m.[39mlikes)[33m.[39mtoBe([35m1[39m)[33m;[39m
+     [90m 85 |[39m
+     [90m 86 |[39m             [90m// Unlike (same endpoint toggles)[39m[0m
+
+      at Object.toBe (tests/app.test.js:83:40)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 4 passed, 7 total
+Snapshots:   0 total
+Time:        1.52 s, estimated 2 s
+Ran all test suites matching tests/app.test.js.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
